@@ -3,67 +3,6 @@
   "frame": "38:708",
   "icons": [
     {
-      "icon": "document",
-      "nodes": [
-        809,
-        810,
-        811,
-        812,
-        813
-      ],
-      "width": 30.0,
-      "height": 30.0
-    },
-    {
-      "icon": "users",
-      "nodes": [
-        797,
-        798,
-        799,
-        800
-      ],
-      "width": 22.7558866529464,
-      "height": 20.999899114608766
-    },
-    {
-      "icon": "calendar",
-      "nodes": [
-        1163,
-        1164,
-        1165,
-        1166,
-        1167,
-        1168,
-        1169,
-        1170,
-        1171,
-        1172,
-        1173,
-        1174
-      ],
-      "width": 20.0,
-      "height": 18.7425990228653
-    },
-    {
-      "icon": "card-calendar",
-      "nodes": [
-        1109,
-        1110,
-        1111,
-        1112,
-        1113,
-        1114,
-        1115,
-        1116,
-        1117,
-        1118,
-        1119,
-        1120
-      ],
-      "width": 16.331427246093767,
-      "height": 15.317036927223228
-    },
-    {
       "icon": "search",
       "nodes": [
         1143
@@ -87,14 +26,6 @@
       ],
       "width": 17.0,
       "height": 24.732500000000016
-    },
-    {
-      "icon": "pin",
-      "nodes": [
-        1186
-      ],
-      "width": 15.0,
-      "height": 18.5137
     }
   ],
   "menu": {
@@ -103,47 +34,13 @@
     "bottom": "38:781"
   },
   "assets": {
-    "38:1186": "add-visitor-pin.svg",
     "38:792": "attention-flame.svg",
-    "38:800": "users-primary-head.svg",
     "38:1143": "search.svg",
-    "38:811": "client-document-fold.svg",
-    "38:810": "client-document-outline.svg",
-    "38:1168": "filter-calendar-day-top-right.svg",
-    "38:812": "client-document-person-body.svg",
-    "38:813": "client-document-person-head.svg",
-    "38:1169": "filter-calendar-day-bottom-center.svg",
-    "38:797": "users-secondary-body.svg",
     "38:783": "sidebar-main-icons.png",
-    "38:1119": "card-calendar-day-middle-right.svg",
     "38:781": "sidebar-bottom-icons.png",
-    "38:1118": "card-calendar-day-middle-center.svg",
-    "38:1120": "card-calendar-day-middle-left.svg",
     "38:872": "comment-lightbulb-outline.svg",
     "38:784": "sidebar-funnel-active.png",
-    "38:1109": "card-calendar-outline.svg",
-    "38:871": "comment-lightbulb-fill.svg",
-    "38:1113": "card-calendar-day-top-center.svg",
-    "38:1112": "card-calendar-header-divider.svg",
-    "38:1110": "card-calendar-binding-left.svg",
-    "38:1111": "card-calendar-binding-right.svg",
-    "38:1115": "card-calendar-day-bottom-center.svg",
-    "38:1114": "card-calendar-day-top-right.svg",
-    "38:1116": "card-calendar-day-bottom-right.svg",
-    "38:1117": "card-calendar-day-bottom-left.svg",
-    "38:1164": "filter-calendar-binding-left.svg",
-    "38:1170": "filter-calendar-day-bottom-right.svg",
-    "38:1171": "filter-calendar-day-bottom-left.svg",
-    "38:1165": "filter-calendar-binding-right.svg",
-    "38:799": "users-primary-body.svg",
-    "38:1173": "filter-calendar-day-middle-right.svg",
-    "38:1167": "filter-calendar-day-top-center.svg",
-    "38:809": "client-document-background.svg",
-    "38:1166": "filter-calendar-header-divider.svg",
-    "38:1172": "filter-calendar-day-middle-center.svg",
-    "38:798": "users-secondary-head.svg",
-    "38:1163": "filter-calendar-outline.svg",
-    "38:1174": "filter-calendar-day-middle-left.svg"
+    "38:871": "comment-lightbulb-fill.svg"
   },
   "suppliedIcons": {
     "↑↓.svg": "sort-arrows.svg",
