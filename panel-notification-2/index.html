@@ -28,70 +28,33 @@
         </div>
     </aside>
     <main>
-        <header class="toolbar">
-            <div class="heading">
-                <h1>Воронка клиентов</h1><small>Сегодня: чт. 22.09.2026&nbsp; 13:00</small></div>
-            <button class="attention" id="attention"> Требуют внимания <b>5</b></button>
-            <select id="scope" aria-label="Набор карточек">
-                <option value="all">Все карточки ✓</option>
-                <option value="attention">Требуют внимания</option>
-            </select>
-            <button class="filter no-task" data-filter="no-task">Карточки<br>без задачи <b>1</b></button>
-            <label class="select-icon owner-filter">
-                <span><img class="ui-icon icon-users" src="assets/icons/users.svg" alt="" aria-hidden="true" width="23" height="21"></span>
-                <select id="owner" aria-label="Ответственный">
-                    <option value="">Ответственный</option>
-                    <option>Усович В.О</option>
-                    <option>Данилов Е.Г</option>
-                    <option>Багров Е.Г</option>
-                    <option>Егоренков Е.Г</option>
-                    <option>Коломенский Е.Г</option>
-                    <option>Фирстов О.Е</option>
-                </select>
-            </label>
-            <label class="select-icon date-filter"><span><img class="ui-icon icon-calendar" src="assets/icons/calendar.svg" alt="" aria-hidden="true" width="20" height="19"></span>
-                <select id="date" aria-label="Дата обращения">
-                    <option value="">Дата обращения</option>
-                    <option value="asc">Сначала старые</option>
-                    <option value="desc">Сначала новые</option>
-                </select>
-            </label>
-            <div class="second-row">
-                <div class="search">
-                    <span><span class="figma-icon icon-search" aria-hidden="true" style="width:21.7000px;height:23.0000px"><img src="assets/icons/search.svg" alt="" width="21.7" height="23" style="left:0.0000px;top:0.0000px"></span></span>
-                    <input id="search" placeholder="Поиск по имени, телефону…" aria-label="Поиск по имени и телефону">
-                    <button type="button" class="search-clear" id="clear-search" aria-label="Очистить поиск" hidden>×</button>
-                </div>
-                <button class="filter" data-filter="mine">Только мои</button>
-                <button class="filter" data-filter="office">Мой офис</button>
-                <button class="filter" data-filter="city">Мой город</button>
-                <select id="rfo" aria-label="РФО">
-                <option value="">РФО</option>
-                <option>Москва</option>
-                <option>Новосибирск</option>
-                <option>Ярославль</option>
-            </select>
-                <div class="status-filters">
-                    <button data-status="unknown">
-                       <span>Неопознанное<br>обращение </span> 
-                       <b>1</b>
-                    </button>
-                    <button data-status="nonclient">Не клиент <b>3</b></button>
-                    <button data-status="stop">Клиента больше<br>не беспокоить <b>10</b></button>
-                </div>
-            </div>
+        <header class="toolbar funnel-toolbar" aria-label="Управление воронкой">
+            <div class="heading"><h1>Воронка</h1><small>Лиды и потенциальные<br>клиенты</small></div>
+            <button type="button" class="toolbar-icon" id="calendar-toggle" popovertarget="calendar-panel" aria-label="Календарь: выбрать период" title="Календарь: период создания задач"><img src="assets/icons/calendar.svg" alt="" width="20" height="19"></button>
+            <button type="button" class="toolbar-icon" id="search-toggle" aria-label="Поиск клиентов" title="Поиск клиентов"><img src="assets/icons/search.svg" alt="" width="22" height="23" class="search-trigger-icon"></button>
+            <button type="button" class="mode-button active" id="scope" aria-pressed="true">Все <b id="all-count">0</b></button>
+            <button type="button" class="mode-button" id="attention" aria-pressed="false"><img src="assets/icons/attention-flame.svg" alt="" width="11" height="15" class="flame-trigger-icon"> Горящие <b id="attention-count">0</b></button>
+            <button type="button" class="filter" data-filter="mine" aria-pressed="false">Только мои</button>
+            <button type="button" class="filter" data-filter="office" aria-pressed="false">Мой офис</button>
+            <button type="button" class="filter" data-filter="city" aria-pressed="false">Мой город</button>
+            <button type="button" class="filter dropdown-toggle" id="rfo" popovertarget="rfo-panel"><span class="dropdown-label">РФО</span> <span data-selection-count="rfo" hidden></span></button>
+            <button type="button" class="filter" data-filter="no-task" aria-pressed="false">Без задач <b id="no-task-count">0</b></button>
+            <button type="button" class="filter dropdown-toggle" id="owner" popovertarget="owner-panel"><span class="dropdown-label">Ответственный</span> <span data-selection-count="owner" hidden></span></button>
+            <div class="funnel-destination" data-destination="unknown" title="Перетащите сюда карточку: Неопознанное обращение" aria-label="Перенос в воронку Неопознанное обращение"><span class="destination-icon" aria-hidden="true">?</span><span>НО</span><b data-destination-count="unknown">1</b></div>
+            <div class="funnel-destination" data-destination="nonclient" title="Перетащите сюда карточку: Не клиент" aria-label="Перенос в воронку Не клиент"><span class="destination-icon" aria-hidden="true">⊘</span><span>НК</span><b data-destination-count="nonclient">3</b></div>
+            <div class="funnel-destination" data-destination="stop" title="Перетащите сюда карточку: Клиента больше не беспокоить" aria-label="Перенос в воронку Клиента больше не беспокоить"><span class="destination-icon" aria-hidden="true">⊠</span><span>КБНБ</span><b data-destination-count="stop">10</b></div>
         </header>
         <section class="board" id="board" aria-label="Воронка клиентов">
             <section class="column" data-stage="0" style="--tint:#f0f2fc">
                 <header class="column-head"><span class="count">113</span>
                     <div class="title">Лиды:<br>неразобранные</div><button class="sort" data-sort="0" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button>
 
-                    <button class="add-visitor" id="add-lid">
-                        <img class="ui-icon icon-pin" src="assets/icons/add-visitor.svg" alt="" aria-hidden="true" width="15" height="21"> Добавить лиды
+                    <button class="add-visitor" id="add-lead">
+                        <img class="ui-icon icon-pin" src="assets/icons/add-visitor.svg" alt="" aria-hidden="true" width="15" height="21"> Добавить лид
                     </button>
                 </header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="0" data-city="Москва" data-attention="true" aria-label="Карточка: Имя не указано" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="0" data-city="Москва" data-attention="true" aria-label="Карточка: Имя не указано" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span>Москва<br>Заявка с сайта</span>
                         </div>
@@ -108,7 +71,7 @@
                 <header class="column-head"><span class="count">1</span>
                     <div class="title">Лиды:<br>в работе (дозвон)</div><button class="sort" data-sort="1" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="1" data-city="Новосибирск" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#639aff;--shade:#edf3ff">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="1" data-city="Новосибирск" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#639aff;--shade:#edf3ff">
                         <div class="card-top">
                             <span class="document-icon">
                                 <img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23">
@@ -128,7 +91,7 @@
                 <header class="column-head"><span class="count">3</span>
                     <div class="title">Потенциальные:<br>неразобранные</div><button class="sort" data-sort="2" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="2" data-city="Ярославль" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#ffdaa2;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="2" data-city="Ярославль" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#ffdaa2;--shade:#fff5ee">
                         <div class="card-top">
                             <span class="document-icon">
                                 <img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23">
@@ -148,7 +111,7 @@
                 <header class="column-head"><span class="count">1</span>
                     <div class="title">Потенциальные:<br>в работе (дозвон)</div><button class="sort" data-sort="3" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="3" data-city="" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="3" data-city="" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                         </div>
@@ -159,7 +122,7 @@
                         <div class="task highlight hover-only">Позвонить сегодня<br>в 15:40</div>
                         <div class="card-date"><img class="ui-icon icon-card-calendar" src="assets/icons/calendar.svg" alt="" aria-hidden="true" width="20" height="19"> <span class="date-value">22.09 </span></div>
                     </article>
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="4" data-city="" data-attention="true" aria-label="Карточка: Екатерина Игоревна" style="--accent:#ffdaa2;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="4" data-city="" data-attention="true" aria-label="Карточка: Екатерина Игоревна" style="--accent:#ffdaa2;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                         </div>
@@ -170,7 +133,7 @@
                         <div class="task highlight hover-only">Позвонить сегодня<br>в 15:40</div>
                         <div class="card-date"><img class="ui-icon icon-card-calendar" src="assets/icons/calendar.svg" alt="" aria-hidden="true" width="20" height="19"> <span class="date-value">22.09 </span></div>
                     </article>
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="5" data-city="" data-attention="false" aria-label="Карточка: Екатерина Игоревна" style="--accent:#639aff;--shade:#edf3ff">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="5" data-city="" data-attention="false" aria-label="Карточка: Екатерина Игоревна" style="--accent:#639aff;--shade:#edf3ff">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                         </div>
@@ -187,7 +150,7 @@
                 <header class="column-head"><span class="count">1</span>
                     <div class="title">Потенциальные:<br>встреча назначена</div><button class="sort" data-sort="4" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="6" data-city="" data-attention="false" aria-label="Карточка: Михаил Борисович" style="--accent:#ffdaa2;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="6" data-city="" data-attention="false" aria-label="Карточка: Михаил Борисович" style="--accent:#ffdaa2;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                         </div>
@@ -209,7 +172,7 @@
                     <button class="sort" data-sort="5" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button>
                 </header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="7" data-city="" data-attention="false" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="7" data-city="" data-attention="false" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span> &nbsp; Был 11 дн. назад
                         </div>
@@ -226,11 +189,10 @@
                 <header class="column-head"><span class="count">2</span>
                     <div class="title">Потенциальные:<br>онлайн-заказ</div><button class="sort" data-sort="6" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="8" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="8" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
-                            <button class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></b
-                                    utton>
+                            <button class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></button>
                                 <span class="note">Клиент ожидает звонка</span>
                         </div>
                         <h3>Елена Васильевна</h3>
@@ -240,12 +202,11 @@
                         <div class="task highlight hover-only">Позвонить сегодня<br>в 15:40</div>
                         <div class="card-date"><img class="ui-icon icon-card-calendar" src="assets/icons/calendar.svg" alt="" aria-hidden="true" width="20" height="19">                            <span class="date-value">22.09 </span></div>
                     </article>
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="9" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="9" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                             <button
-                                class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></b
-                                    utton>
+                                class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></button>
                                 <span class="note">Нужна цена установки обычной ограды</span>
                         </div>
                         <h3>Елена Васильевна</h3>
@@ -261,7 +222,7 @@
                 <header class="column-head"><span class="count">1</span>
                     <div class="title">Потенциальные:<br>отложенные<br><strong>менее 14 дн.</strong></div><button class="sort" data-sort="7" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                             <div class="cards">
-                                <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="10" data-city="" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#639aff;--shade:#edf3ff">
+                                <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="10" data-city="" data-attention="false" aria-label="Карточка: Василиса Игоревна" style="--accent:#639aff;--shade:#edf3ff">
                                     <div class="card-top">
                                         <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                                     </div>
@@ -278,11 +239,10 @@
                 <header class="column-head"><span class="count">1</span>
                     <div class="title">Потенциальные:<br>отложенные<br><strong>более 14 дн.</strong></div><button class="sort" data-sort="8" aria-label="Изменить порядок карточек"><img class="ui-icon icon-sort" src="assets/icons/sort-arrows.svg" alt="" aria-hidden="true" width="25" height="12"></button></header>
                 <div class="cards">
-                    <article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="11" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
+                    <article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="11" data-city="" data-attention="true" aria-label="Карточка: Елена Васильевна" style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
-                            <button class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></b
-                                    utton>
+                            <button class="bulb" aria-label="Комментарий"><span class="figma-icon icon-bulb" aria-hidden="true" style="width:17.0000px;height:24.7325px"><img src="assets/icons/comment-lightbulb-fill.svg" alt="" width="16" height="23.7324" style="left:0.5000px;top:0.5000px"><img src="assets/icons/comment-lightbulb-outline.svg" alt="" width="17" height="24.7325" style="left:0.0000px;top:0.0000px"></span></button>
                                 <span class="note">Свяжитесь с клиентом</span>
                         </div>
                         <h3>Елена Васильевна</h3>
@@ -309,16 +269,63 @@
                                 <p data-detail="task"></p>
                                 <p data-detail="note"></p>
                                 <p>Дата обращения: <span data-detail="date"></span></p>
+                                <p data-detail="author-row" hidden>Добавил: <strong data-detail="author"></strong></p>
+                                <p data-detail="audience-row" hidden>Кому отобразить: <span data-detail="audience"></span></p>
+                                <p data-detail="source-row" hidden>Откуда узнали: <span data-detail="source"></span></p>
+                                <p data-detail="visit-row" hidden>Дата визита: <span data-detail="visit"></span></p>
+                                <p data-detail="description-row" hidden>Содержание: <span data-detail="description"></span></p>
+                                <p data-detail="attachments-row" hidden>Прикреплённые файлы: <span data-detail="attachments"></span></p>
+
                             </div>
                             </dialog>
-                            <dialog id="add-dialog">
-                                <form id="add-form"><button type="button" class="close" id="close-add" aria-label="Закрыть">×</button>
-                                    <h2>Добавить посетителя</h2><label>Имя<input name="name" required placeholder="Имя клиента"></label><label>Телефон<input name="phone" required type="tel" placeholder="+7"></label><label>Ответственный<input name="owner" value="Усович В.О" required></label>
-                                    <button class="submit" type="submit">Добавить</button>
-                                </form>
-                            </dialog>
-                            <template id="visitor-template">
-<article class="card" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="" data-city="" data-attention="false" aria-label="Карточка: " style="--accent:#ff7013;--shade:#fff5ee">
+                            <dialog id="lead-dialog" class="creation-dialog" aria-labelledby="lead-heading">
+        <form id="lead-form">
+            <header class="creation-heading"><div><h2 id="lead-heading">Добавить лид</h2><p>Новый лид и первая задача в «Лиды: неразобранные»</p></div><button type="button" class="creation-close" data-close-creation="lead-dialog" aria-label="Закрыть добавление лида">закрыть <span aria-hidden="true">×</span></button></header>
+            <div class="creation-fields">
+                <label class="creation-field"><img src="assets/icons/client-document.svg" alt="" width="19" height="23"><span>Клиент*:</span><input name="name" required maxlength="120" aria-label="Клиент" placeholder="ФИО клиента" autocomplete="name"></label>
+                <label class="creation-field creation-select status-lead"><span>Статус:</span><input name="status" value="Лид" readonly aria-label="Статус: Лид"></label>
+                <label class="creation-field"><span>Город*:</span><select name="city" aria-label="Город" required><option>Москва</option><option>Новосибирск</option><option>Ярославль</option></select></label>
+                <label class="creation-field creation-select"><span>Откуда узнали:</span><select name="source" aria-label="Откуда узнали"><option value="">Не указано</option><option>Реклама на ТВ</option><option>Сайт</option><option>Реклама в интернете</option><option>Рекомендация знакомых</option><option>Проходил мимо офиса</option><option>Социальные сети</option><option>Другое</option></select></label>
+                <label class="creation-field"><span>Номер клиента*:</span><input name="phone" type="tel" required aria-label="Номер клиента" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+                <label class="creation-field creation-locked"><span>Добавил:</span><input name="author" id="lead-author" readonly aria-label="Добавил" autocomplete="off"></label>
+                <label class="creation-field creation-select"><span>Кому отобразить:</span><select name="audienceKind" id="audience-kind" aria-label="Кому отобразить: тип"><option value="city">Город</option><option value="office">Офис</option><option value="manager">Менеджер</option></select></label>
+                <label class="creation-field creation-select" data-audience-field="city"><span>Город:</span><select name="audienceCity" aria-label="Кому отобразить: город" required><option>Москва</option><option>Новосибирск</option><option>Ярославль</option></select></label>
+                <label class="creation-field creation-select" data-audience-field="office" hidden><span>Офис:</span><select name="audienceOffice" aria-label="Кому отобразить: офис" disabled><option>Центральный офис</option></select></label>
+                <label class="creation-field creation-select" data-audience-field="manager" hidden><span>Менеджер:</span><select name="audienceManager" aria-label="Кому отобразить: менеджер" disabled><option>Багров Е.Г</option><option>Данилов Е.Г</option><option>Егоренков Е.Г</option><option>Коломенский Е.Г</option><option>Усович В.О</option><option>Фирстов О.Е</option></select></label>
+                <label class="creation-field creation-wide" data-source-other="lead" hidden><span>Уточните:</span><input name="sourceOther" aria-label="Другой источник" maxlength="200" disabled></label>
+            </div>
+            <div class="creation-description"><label for="lead-description">Суть обращения:</label><textarea id="lead-description" name="description" maxlength="2000" placeholder="Что интересует клиента и о чём договорились"></textarea><label class="creation-attachment" title="Прикрепить файлы"><img src="assets/icons/attachment.svg" alt="" width="22" height="22"><span class="sr-only">Прикрепить файлы</span><input type="file" name="attachments" multiple></label><p class="attachment-names" aria-live="polite"></p></div>
+            <section class="lead-planning" aria-label="Когда показать задачу">
+                <h3>Когда показать задачу в «Лиды: неразобранные»</h3>
+                <div class="timing-buttons" role="group" aria-label="Время появления задачи"><button type="button" data-timing="now" class="active" aria-pressed="true">Сейчас</button><button type="button" data-timing="tomorrow" aria-pressed="false">Завтра</button><button type="button" data-timing="custom" aria-pressed="false"><img src="assets/icons/calendar.svg" alt="" width="20" height="19"> Выбрать дату</button></div>
+                <div class="lead-show-fields" id="lead-show-fields" hidden><label>Дата*<input type="date" name="showDate" aria-label="Дата появления задачи" disabled></label><label>Время*<input type="time" name="showTime" aria-label="Время появления задачи" disabled></label></div>
+                <p id="lead-show-preview" class="creation-help" aria-live="polite">ⓘ　Клиент создаётся сразу. Задача появится в первой стадии сразу после сохранения.</p>
+            </section>
+            <p class="creation-error" id="lead-error" role="alert" hidden></p>
+            <footer class="creation-footer"><small>*Обязательное поле</small><button type="submit" class="creation-submit">✓　Создать лид</button></footer>
+        </form>
+    </dialog>
+    <dialog id="visitor-dialog" class="creation-dialog" aria-labelledby="visitor-heading">
+        <form id="visitor-form">
+            <header class="creation-heading"><div><h2 id="visitor-heading">Зафиксировать посещение клиента</h2><p id="visitor-now"></p></div><button type="button" class="creation-close" data-close-creation="visitor-dialog" aria-label="Закрыть добавление посетителя">закрыть <span aria-hidden="true">×</span></button></header>
+            <div class="creation-fields">
+                <label class="creation-field"><img src="assets/icons/client-document.svg" alt="" width="19" height="23"><span>Клиент*:</span><input name="name" required maxlength="120" aria-label="Клиент" placeholder="ФИО клиента" autocomplete="name"></label>
+                <label class="creation-field creation-select status-visitor"><span>Статус:</span><input name="status" value="Был в офисе" readonly aria-label="Статус: Был в офисе"></label>
+                <label class="creation-field"><span>Дата визита*:</span><input type="datetime-local" name="visitAt" required aria-label="Дата визита"></label>
+                <label class="creation-field creation-select"><span>Откуда клиент:</span><select name="office" required aria-label="Откуда клиент"><option>Центральный офис</option></select></label>
+                <label class="creation-field"><span>Номер клиента*:</span><input name="phone" type="tel" required aria-label="Номер клиента" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+                <label class="creation-field creation-select"><span>Откуда узнали*:</span><select name="source" required aria-label="Откуда узнали"><option value="">Не указано</option><option>Реклама на ТВ</option><option>Сайт</option><option>Реклама в интернете</option><option>Рекомендация знакомых</option><option>Проходил мимо офиса</option><option>Социальные сети</option><option>Другое</option></select></label>
+                <label class="creation-field unknown-phone-field"><input type="checkbox" name="unknownPhone" id="visitor-unknown-phone"><span>Номер клиента неизвестен</span></label>
+                <label class="creation-field creation-select"><span>Отв.:</span><select name="owner" required aria-label="Ответственный"><option>Багров Е.Г</option><option>Данилов Е.Г</option><option>Егоренков Е.Г</option><option>Коломенский Е.Г</option><option>Усович В.О</option><option>Фирстов О.Е</option></select></label>
+                <label class="creation-field creation-wide" data-source-other="visitor" hidden><span>Уточните:</span><input name="sourceOther" aria-label="Другой источник" maxlength="200" disabled></label>
+            </div>
+            <div class="creation-description"><label for="visitor-description">Краткое содержание*:</label><textarea id="visitor-description" name="description" required maxlength="2000" placeholder="Что интересует клиента и о чём договорились"></textarea><label class="creation-attachment" title="Прикрепить файлы"><img src="assets/icons/attachment.svg" alt="" width="22" height="22"><span class="sr-only">Прикрепить файлы</span><input type="file" name="attachments" multiple></label><p class="attachment-names" aria-live="polite"></p></div>
+            <p class="creation-error" id="visitor-error" role="alert" hidden></p>
+            <footer class="creation-footer"><small>*Обязательное поле</small><button type="submit" class="creation-submit">✓　Добавить посетителя</button></footer>
+        </form>
+    </dialog>
+    <template id="visitor-template">
+<article class="card" data-task-created="2026-09-22" draggable="true" title="Перетащите карточку в колонку справа или измените её порядок" tabindex="0" role="button" data-id="" data-city="" data-attention="false" aria-label="Карточка: " style="--accent:#ff7013;--shade:#fff5ee">
                         <div class="card-top">
                             <span><img class="ui-icon icon-document" src="assets/icons/client-document.svg" alt="" aria-hidden="true" width="19" height="23"></span>
                         </div>
@@ -331,7 +338,101 @@
                     </article>
     </template>
                             <div class="drop-placeholder" id="drop-placeholder" aria-hidden="true" hidden></div>
-                            <script src="app.js"></script>
+                        
+    <section popover="auto" class="filter-panel" id="calendar-panel" aria-label="Период создания задач">
+        <h2>Период создания задач</h2>
+        <div class="range-inputs"><label>С<input type="date" id="period-from"></label><label>По<input type="date" id="period-to"></label></div>
+        <p class="control-error" id="period-error" role="alert" hidden></p>
+        <div class="calendar-heading"><button type="button" id="previous-month" aria-label="Предыдущий месяц">‹</button><strong id="calendar-month" aria-live="polite"></strong><button type="button" id="next-month" aria-label="Следующий месяц">›</button></div>
+        <div class="calendar-week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <div class="calendar-grid" id="calendar-grid">
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+                    <button type="button" class="calendar-day" data-calendar-cell></button>
+        </div>
+        <p class="control-help" id="period-hint">Выберите начало и конец периода. Границы включительно.</p>
+        <div class="panel-actions"><button type="button" id="clear-period">Сбросить</button><button type="button" class="primary-action" id="apply-period">Применить</button></div>
+    </section>
+    <section popover="auto" class="filter-panel" id="rfo-panel" aria-label="Выбор РФО и городов">
+        <h2>РФО и города</h2>
+        <fieldset class="region-group"><legend><label><input type="checkbox" data-region="central"> Центральный РФО</label></legend><label><input type="checkbox" name="region-city" value="Москва" data-region="central"> Москва</label><label><input type="checkbox" name="region-city" value="Ярославль" data-region="central"> Ярославль</label></fieldset>
+        <fieldset class="region-group"><legend><label><input type="checkbox" data-region="siberian"> Сибирский РФО</label></legend><label><input type="checkbox" name="region-city" value="Новосибирск" data-region="siberian"> Новосибирск</label></fieldset>
+        <div class="panel-actions"><button type="button" data-clear-panel="rfo-panel">Снять выбор</button><button type="button" class="primary-action" popovertarget="rfo-panel" popovertargetaction="hide">Готово</button></div>
+    </section>
+    <section popover="auto" class="filter-panel" id="owner-panel" aria-label="Выбор ответственных">
+        <h2>Ответственные</h2>
+        <div class="checkbox-list">
+            <label><input type="checkbox" name="manager" value="Усович В.О"> Я</label>
+            <hr>
+            <label><input type="checkbox" name="manager" value="Багров Е.Г"> Багров Е.Г</label>
+            <label><input type="checkbox" name="manager" value="Данилов Е.Г"> Данилов Е.Г</label>
+            <label><input type="checkbox" name="manager" value="Егоренков Е.Г"> Егоренков Е.Г</label>
+            <label><input type="checkbox" name="manager" value="Коломенский Е.Г"> Коломенский Е.Г</label>
+            <label><input type="checkbox" name="manager" value="Усович В.О"> Усович В.О</label>
+            <label><input type="checkbox" name="manager" value="Фирстов О.Е"> Фирстов О.Е</label>
+        </div>
+        <div class="panel-actions"><button type="button" data-clear-panel="owner-panel">Снять выбор</button><button type="button" class="primary-action" popovertarget="owner-panel" popovertargetaction="hide">Готово</button></div>
+    </section>
+    <dialog id="search-dialog" class="client-search-dialog" aria-labelledby="search-heading">
+        <header class="search-dialog-heading"><h2 id="search-heading">Поиск клиентов</h2><button type="button" data-close-search aria-label="Закрыть поиск">закрыть <span aria-hidden="true">×</span></button></header>
+        <form id="client-search-form">
+            <div class="client-search-fields">
+                <label><span class="sr-only">Номер телефона</span><input type="tel" name="phone" placeholder="Номер телефона" autocomplete="tel"></label>
+                <label><span class="sr-only">Имя</span><input name="name" placeholder="Имя" autocomplete="given-name"></label>
+                <label><span class="sr-only">Фамилия</span><input name="surname" placeholder="Фамилия" autocomplete="family-name"></label>
+                <label><span class="sr-only">CLID</span><input name="clid" placeholder="CLID" inputmode="numeric"></label>
+                <label><span class="sr-only">Статус клиента</span><select name="status"><option value="">Статус клиента</option><option value="hot">Горящие</option><option value="no-task">Без задач</option></select></label>
+                <label><span class="sr-only">Город</span><select name="city"><option value="">Город</option><option>Москва</option><option>Новосибирск</option><option>Ярославль</option></select></label>
+                <label><span class="sr-only">Воронка</span><select name="funnel"><option value="">Воронка</option><option value="main">ПК+Лид</option><option value="unknown">НО</option><option value="nonclient">НК</option><option value="stop">КБНБ</option></select></label>
+                <div class="search-form-actions"><button type="reset">×　Очистить всё</button><button type="submit">✓　Найти</button></div>
+            </div>
+        </form>
+        <p class="search-instruction" id="search-message" aria-live="polite">ⓘ　Введите один или несколько параметров и нажмите «Найти».</p>
+        <section class="search-history"><h3 id="search-results-heading">История поиска</h3><div class="search-table-scroll"><table><thead><tr><th>CLID</th><th>Город</th><th>Телефон</th><th>Воронка</th><th>Стадия</th><th>Следующий шаг</th></tr></thead><tbody id="search-results"></tbody></table></div><p id="search-empty">История поиска пока пуста.</p></section>
+    </dialog>
+    <template id="search-result-template"><tr><td><button type="button" data-result-id></button></td><td data-result="city"></td><td data-result="phone"></td><td data-result="funnel"></td><td data-result="stage"></td><td data-result="task"></td></tr></template>
+    <div class="transfer-notice" id="transfer-notice" role="status" hidden><span id="transfer-message"></span><button type="button" id="undo-transfer">Отменить</button></div>
+    <p id="creation-notice" class="creation-notice" role="status" hidden></p>
+    <script src="app.js"></script>
 </body>
 
 </html>
